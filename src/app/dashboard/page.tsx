@@ -1,0 +1,8 @@
+'use client';
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+export default function Dashboard() {
+  const router = useRouter();
+  useEffect(() => { if (!localStorage.getItem('auth_token')) router.push('/auth'); }, [router]);
+  return (<main className="min-h-screen bg-slate-950 text-slate-50 p-8"><div className="max-w-5xl mx-auto"><h1 className="text-3xl font-bold mb-2">ForensicFlow</h1><p className="text-slate-400 mb-8">AI document forensic tool that analyzes bank and brokerage statements to detect concealed assets, suspicious transfer pa</p><div className="grid grid-cols-1 md:grid-cols-3 gap-6"><div key={0} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Multi-format ingestion engine with OCR fallback: Server-side processing of PDF bank statements, CSV exports, and brokerage reports using AWS Textract + Tesseract for scanned documents</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={1} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Concealment pattern detection algorithm: Server-side analysis flags structuring (just under $10k), round-number transfers, off-hours transactions, and shell company markers using rule-based + GPT-4 classification</h3><p className="text-slate-400 text-sm">Feature active</p></div><div key={2} className="bg-slate-800 rounded-xl p-6"><h3 className="font-semibold text-slate-200 mb-2">Cross-account reconciliation engine: Server calculates running balances and flags discrepancies between stated balances and transaction sums, detecting unrecorded withdrawals or deposits</h3><p className="text-slate-400 text-sm">Feature active</p></div></div></div></main>);
+}
